@@ -1,4 +1,5 @@
-import type { ApiResponse, ApiError } from '../../types/api.types';
+import type { ApiResponse, ApiError } from '../types/api.types';
+
 
 const SIMULATE_DELAY = 600;
 

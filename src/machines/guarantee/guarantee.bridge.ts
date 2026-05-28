@@ -1,7 +1,6 @@
 import { createActor, type ActorRefFrom } from 'xstate';
-import { store } from '../../core/config/store.config';
 import { guaranteeMachine } from './guarantee.machine';
-import { stateChanged } from '../../stores/guarantee.slice';
+import { useGuaranteeStore } from '../../stores';
 
 const SESSION_KEY = 'finaer:guarantee';
 
@@ -21,12 +20,10 @@ export function getGuaranteeActor(): ActorRefFrom<typeof guaranteeMachine> {
     const stateValue = String(nextSnapshot.value);
     const context = nextSnapshot.context;
 
-    store.dispatch(
-      stateChanged({
-        state: stateValue,
-        context,
-      })
-    );
+    useGuaranteeStore.getState().stateChanged({
+      state: stateValue,
+      context,
+    });
 
     try {
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(nextSnapshot));
@@ -37,7 +34,6 @@ export function getGuaranteeActor(): ActorRefFrom<typeof guaranteeMachine> {
     console.log('[xState] Transition:', {
       from: previousSnapshot.value,
       to: nextSnapshot.value,
-      event: nextSnapshot.event,
       context: nextSnapshot.context,
     });
 
@@ -46,14 +42,12 @@ export function getGuaranteeActor(): ActorRefFrom<typeof guaranteeMachine> {
 
   actorInstance.start();
 
-  // Sync initial state to Redux
+  // Sync initial state to Zustand
   const initial = actorInstance.getSnapshot();
-  store.dispatch(
-    stateChanged({
-      state: String(initial.value),
-      context: initial.context,
-    })
-  );
+  useGuaranteeStore.getState().stateChanged({
+    state: String(initial.value),
+    context: initial.context,
+  });
 
   return actorInstance;
 }
@@ -65,3 +59,4 @@ export function resetGuaranteeActor(): void {
   }
   sessionStorage.removeItem(SESSION_KEY);
 }
+

@@ -1,4 +1,6 @@
-import { getStateMeta, MAIN_FLOW_STATES } from '../../../machines/guarantee/guarantee.machine';
+import { getStateMeta } from '../../../machines/guarantee/guarantee.machine';
+import { MAIN_FLOW_STATES } from '../../../types/guarantee.types';
+
 
 interface StateFlowProps {
   currentState: string;

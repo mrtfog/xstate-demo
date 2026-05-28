@@ -1,7 +1,7 @@
-import { useAppSelector } from '../../../core/hooks/useAppDispatch';
+import { useGuaranteeStore } from '../../../stores';
 
 export function GuaranteeInfo() {
-  const context = useAppSelector((state) => state.guarantee.context);
+  const context = useGuaranteeStore((state) => state.context);
 
   const formatCurrency = (val: number | null) => {
     if (val == null) return '-';

@@ -2,11 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
-import { useAppDispatch } from '../../../core/hooks/useAppDispatch';
-import { loginThunk } from '../../../stores/auth.slice';
+import { useAuthStore } from '../../../stores';
 
 export function LoginForm() {
-  const dispatch = useAppDispatch();
+  const login = useAuthStore((state) => state.login);
   const navigate = useNavigate();
   const [email, setEmail] = useState('admin@finaer.com');
   const [password, setPassword] = useState('finaer2024');
@@ -16,14 +15,15 @@ export function LoginForm() {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await dispatch(loginThunk({ email, password })).unwrap();
+      await login({ email, password });
       navigate('/garantias/GAR-001');
     } catch {
-      // error handled by slice
+      // error handled by store
     } finally {
       setIsSubmitting(false);
     }
   };
+
 
   return (
     <form onSubmit={handleSubmit} className="login-form">

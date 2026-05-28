@@ -1,13 +1,12 @@
 import { useCallback, useMemo } from 'react';
-import { useAppSelector, useAppDispatch } from '../../../core/hooks/useAppDispatch';
+import { useGuaranteeStore } from '../../../stores';
 import { getGuaranteeActor, getValidTransitions } from '../../../machines';
-import { sendTransitionThunk } from '../../../stores/guarantee.slice';
 import type { GuaranteeEvent } from '../../../types/guarantee.types';
 
 export function useGuaranteeActions() {
-  const dispatch = useAppDispatch();
-  const currentState = useAppSelector((state) => state.guarantee.currentState);
-  const isLoading = useAppSelector((state) => state.guarantee.isLoading);
+  const currentState = useGuaranteeStore((state) => state.currentState);
+  const isLoading = useGuaranteeStore((state) => state.isLoading);
+  const sendTransition = useGuaranteeStore((state) => state.sendTransition);
 
   const actor = useMemo(() => getGuaranteeActor(), []);
 
@@ -20,14 +19,15 @@ export function useGuaranteeActions() {
         return;
       }
 
-      // 1. Dispatch async thunk (simulates API call)
-      await dispatch(sendTransitionThunk(event)).unwrap();
+      // 1. Dispatch Zustand action (simulates API call)
+      await sendTransition(event);
 
       // 2. Send to xState machine (local state transition)
       actor.send(event);
     },
-    [actor, currentState, dispatch]
+    [actor, currentState, sendTransition]
   );
+
 
   const can = useCallback(
     (event: GuaranteeEvent) => {

@@ -1,4 +1,6 @@
-import { MAIN_FLOW_STATES, getStateMeta } from '../../../machines/guarantee/guarantee.machine';
+import { getStateMeta } from '../../../machines/guarantee/guarantee.machine';
+import { MAIN_FLOW_STATES } from '../../../types/guarantee.types';
+
 
 interface ProgressBarProps {
   currentState: string;

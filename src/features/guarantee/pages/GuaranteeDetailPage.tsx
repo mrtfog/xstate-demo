@@ -1,7 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { useAppSelector, useAppDispatch } from '../../../core/hooks/useAppDispatch';
-import { resetGuarantee } from '../../../stores/guarantee.slice';
-import { logoutThunk } from '../../../stores/auth.slice';
+import { useGuaranteeStore, useAuthStore } from '../../../stores';
 import { StateIndicator } from '../components/StateIndicator';
 import { ProgressBar } from '../components/ProgressBar';
 import { ActionButtons } from '../components/ActionButtons';
@@ -12,18 +10,20 @@ import { useGuaranteeActions } from '../hooks/useGuaranteeActions';
 
 export function GuaranteeDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const dispatch = useAppDispatch();
   const { currentState } = useGuaranteeActions();
-  const isLoading = useAppSelector((state) => state.guarantee.isLoading);
+  const isLoading = useGuaranteeStore((state) => state.isLoading);
+  const resetGuarantee = useGuaranteeStore((state) => state.resetGuarantee);
+  const logout = useAuthStore((state) => state.logout);
 
   const handleReset = () => {
-    dispatch(resetGuarantee());
+    resetGuarantee();
     window.location.reload();
   };
 
   const handleLogout = () => {
-    dispatch(logoutThunk());
+    logout();
   };
+
 
   return (
     <div className="guarantee-manager">

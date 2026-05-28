@@ -1,8 +1,8 @@
 import { Outlet, Link } from 'react-router-dom';
-import { useAppSelector } from '../../core/hooks/useAppDispatch';
+import { useAuthStore } from '../../stores';
 
 export function PrivateLayout() {
-  const user = useAppSelector((state) => state.auth.user);
+  const user = useAuthStore((state) => state.user);
 
   return (
     <div className="private-layout">
